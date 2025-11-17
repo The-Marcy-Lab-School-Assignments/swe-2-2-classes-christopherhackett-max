@@ -18,7 +18,7 @@ How would you explain to a budding developer what the drawbacks of using factory
 ## Response 1
 
 
----
+The drawbacks of using a **factory function** is a loss of memory and the overall performance your program. When a factory function returns/creates an object, each **method** defined in that function is also stored in each object as its own distinct version of those methods. This uses more **memory** and in larger projects can eventually hinder performance. **Classes** don't do that, instead when a new **instance** of a class is made, that object **references** the methods defined in the class, not storing its own verison of them. This saves memory and overall performance.
 
 ## Prompt 2
 
@@ -27,7 +27,14 @@ Explain what factors you should consider when deciding to make a property/method
 ## Response 2
 
 
----
+When deciding to make a property or method **private** you should consider if you don't want said property or method to be accessable outside of its **instance**. Private properties/methods are inaccessible from the outside, keeping them safe from unwaned mutation. An example of a private property/method can be this: 
+
+```js
+class FriendsList {
+  #friends = []
+}
+```
+This friends array cannot be seen/updated outside of its own instance, it now being safe from mutation.
 
 ## Prompt 3
 
@@ -35,7 +42,15 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 3
 
----
+When deciding to make a property or method a **static** you need to consider if you want it to be able to keep data between all instances. Static properties or methods are attached to the **class** itself instead of each individual **instance** An example of a static property can be this:
+
+```js
+class BankAccount {
+  static #totalBalance = 0
+}
+```
+
+This static `#totalBalance` property is a part of the entire `BankAccount` class and can be used to count the total balances of all **instances** of BankAccount
 
 ## Prompt 4
 
@@ -56,3 +71,11 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+
+The mistake here is that the `listSecrets` method returns the `#secrets` array. This is a problem because by returning the array you are **exposing** it when it is supposed to be a **private property**, which allows it to possibly be **mutated** which you don't want. To fix this, instead of returning the original array you can return a **copy** of the array like this:
+
+```js
+listSecrets() {
+    return [...this.#secrets];
+  }
+```
